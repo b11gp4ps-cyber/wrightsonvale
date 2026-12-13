@@ -1020,10 +1020,9 @@ h2 {
   background-size: contain;
   background-repeat: no-repeat;
   opacity: 0;
-  transition: opacity 600ms ease;
+  visibility: hidden;
+  transition: opacity 600ms ease, visibility 0s linear 600ms;
 }
-
-
 
 .story-slide.has-fill { background: none; }
 
@@ -1043,7 +1042,7 @@ h2 {
   content: "";
 }
 
-.story-slide.is-active { opacity: 1; }
+.story-slide.is-active { opacity: 1; visibility: visible; transition: opacity 600ms ease, visibility 0s; }
 
 .header-slides { inset: 0; z-index: -2; transform: none; transition: opacity 300ms ease; }
 
@@ -1338,11 +1337,15 @@ h2 {
   border: 2px solid #fff8eb; border-radius: 50%;
   background: #29271f8c;
   transform: translate(-50%, -50%);
-  box-shadow: 0 0 0 0 #fff8eb99;
+}
+.lounge-hotspot::before {
+  position: absolute; inset: -2px; border-radius: 50%;
+  border: 2px solid #fff8eb99; content: ""; pointer-events: none;
   animation: lounge-pulse 2.4s ease-out infinite;
 }
 .lounge-hotspot::after { width: 8px; height: 8px; border-radius: 50%; background: #fff8eb; content: ""; }
-.lounge-hotspot[aria-pressed="true"] { background: var(--olive); animation: none; box-shadow: 0 0 0 5px #fff8eb59; }
+.lounge-hotspot[aria-pressed="true"] { background: var(--olive); box-shadow: 0 0 0 5px #fff8eb59; }
+.lounge-hotspot[aria-pressed="true"]::before { animation: none; opacity: 0; }
 .lounge-hotspot span {
   position: absolute; bottom: calc(100% + 8px); left: 50%;
   padding: 5px 10px; border-radius: var(--radius-pill);
@@ -1352,8 +1355,8 @@ h2 {
   transition: opacity 180ms ease;
 }
 .lounge-hotspot:hover span, .lounge-hotspot:focus-visible span, .lounge-hotspot[aria-pressed="true"] span { opacity: 1; }
-@keyframes lounge-pulse { 0% { box-shadow: 0 0 0 0 #fff8eb99; } 70%, 100% { box-shadow: 0 0 0 14px #fff8eb00; } }
-@media (prefers-reduced-motion: reduce) { .lounge-hotspot { animation: none; } .lounge-photo img { transition: opacity 320ms ease; } }
+@keyframes lounge-pulse { 0% { transform: scale(1); opacity: 1; } 70%, 100% { transform: scale(1.9); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .lounge-hotspot::before { animation: none; } .lounge-photo img { transition: opacity 320ms ease; } }
 
 @media (max-width: 900px) {
   .lounge-stage { grid-template-columns: 1fr; }
@@ -1792,3 +1795,20 @@ h2 em, .materials h2 em, .reserve-copy h2 em, .project-band .project-intro h2 em
 /* Зоны нажатия ≥24px для мелких ссылок (аудит 17.11) */
 .footer-nav a, .footer-models a { display: inline-flex; align-items: center; min-height: 24px; }
 .consent-check a, .footer-end a, .footer-legal a, .mp-footer a, .mp-crumbs a, .hero-figure-link { padding-block: 5px; margin-block: -5px; }
+
+/* Плавность: браузер не считает вёрстку и не рисует блоки далеко за экраном */
+@supports (content-visibility: auto) {
+  .collection, .objects, .pick, .materials, .process, .project-band, .details, .facts, .story.about, .faq, .site-footer {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 1000px;
+  }
+  /* Один раз после загрузки браузер просчитывает все блоки и запоминает их высоту,
+     чтобы переходы по меню попадали точно в раздел */
+  .cv-warm :is(.collection, .objects, .pick, .materials, .process, .project-band, .details, .facts, .story.about, .faq, .site-footer) { content-visibility: visible; }
+}
+
+/* Телефон: шапка не уезжает и остаётся плотной — вместе с полосой у «чёлки» это одна спокойная панель */
+@media (max-width: 700px) {
+  .site-header.is-scrolled { border-bottom: 1px solid var(--line); }
+  .site-header.is-scrolled::before { background: var(--paper); }
+}

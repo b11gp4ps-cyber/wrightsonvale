@@ -1028,6 +1028,8 @@ function swapPhoto(img, src, alt) {
 
   const timer = setTimeout(() => {
     img.onload = () => { img.style.opacity = "1"; };
+    // У статичных фото есть набор размеров (srcset); при смене фото он бы перебил новый src.
+    img.removeAttribute("srcset"); img.removeAttribute("sizes");
     img.src = src;
     if (img.complete && img.naturalWidth) img.style.opacity = "1";
   }, fadeMs);
@@ -1139,7 +1141,10 @@ document.querySelector("#add-to-brief").addEventListener("click", () => {
 
 const storyBand = document.querySelector(".story:not(.about)");
 if (storyBand && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+  let shiftFrame = 0;
   storyBand.addEventListener("pointermove", (event) => {
+    if (shiftFrame) return;
+    shiftFrame = requestAnimationFrame(() => { shiftFrame = 0; });
     const box = storyBand.getBoundingClientRect();
     const x = (event.clientX - box.left) / box.width - 0.5;
     const y = (event.clientY - box.top) / box.height - 0.5;
@@ -1176,6 +1181,7 @@ const storyFrameSets = storyHosts.map((host) => {
 });
 
 const siteHeader = document.querySelector(".site-header");
+const phoneHeader = window.matchMedia("(max-width: 700px)");
 let lastScrollY = window.scrollY;
 const updateHeaderState = () => {
   const y = window.scrollY;
@@ -1186,12 +1192,11 @@ const updateHeaderState = () => {
   else if (scrolled && y < 60) siteHeader.classList.remove("is-scrolled");
   const delta = y - lastScrollY;
   if (Math.abs(delta) >= 6) {
-    if (delta > 0 && y > 120) siteHeader.classList.add("is-hidden");
+    // На телефоне шапка не уезжает: иначе под часами и «чёлкой» остаётся пустая бежевая полоса над фото.
+    if (delta > 0 && y > 120 && !phoneHeader.matches) siteHeader.classList.add("is-hidden");
     else if (delta < 0) siteHeader.classList.remove("is-hidden");
     lastScrollY = y;
   }
-  const probe = document.elementFromPoint(window.innerWidth / 2, siteHeader.offsetHeight + 6);
-  siteHeader.classList.toggle("is-on-dark", Boolean(probe?.closest(".story:not(.about)")));
 };
 // Не чаще одного раза за кадр: прокрутка остаётся плавной.
 let headerFrame = 0;
@@ -2106,3 +2111,36 @@ if (quizBody) {
     setCalcModel(chair.name);
   }
 }
+
+
+// Плавность: блоки далеко за экраном не просчитываются (content-visibility в CSS).
+// Чтобы ссылки на разделы попадали точно, один раз просчитываем всё и запоминаем высоты.
+(() => {
+  const root = document.documentElement;
+  let warmed = false;
+  const warm = (then) => {
+    if (warmed) { if (then) then(); return; }
+    warmed = true;
+    root.classList.add("cv-warm");
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      if (then) then();
+      root.classList.remove("cv-warm");
+    }));
+  };
+  const goToHash = (hash, smooth) => {
+    const target = hash && hash.length > 1 && document.getElementById(decodeURIComponent(hash.slice(1)));
+    if (target) target.scrollIntoView({ behavior: smooth ? "smooth" : "auto" });
+  };
+  if (location.hash.length > 1) warm(() => goToHash(location.hash, false));
+  else if ("requestIdleCallback" in window) requestIdleCallback(() => warm(), { timeout: 2500 });
+  else setTimeout(() => warm(), 1200);
+  document.addEventListener("click", (event) => {
+    const link = event.target.closest('a[href^="#"]');
+    if (!link || warmed) return;
+    const hash = link.getAttribute("href");
+    if (hash.length < 2 || !document.getElementById(decodeURIComponent(hash.slice(1)))) return;
+    event.preventDefault();
+    history.pushState(null, "", hash);
+    warm(() => goToHash(hash, true));
+  }, true);
+})();

@@ -30,12 +30,13 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <script>if("serviceWorker"in navigator)addEventListener("load",function(){navigator.serviceWorker.register("/sw.js")});</script>
-  <link rel="preload" href="assets/tide2-terracotta.webp" as="image" fetchpriority="high">
+  <link rel="preload" href="assets/cove-hero-chocolate-small.webp" as="image" fetchpriority="high">
+  <link rel="preload" as="image" href="assets/cove-hero-chocolate.webp" imagesrcset="assets/cove-hero-chocolate-800.webp 800w, assets/cove-hero-chocolate.webp 1344w" imagesizes="(max-width: 700px) 100vw, 40vw">
   <link rel="preload" href="assets/fonts/lora-cyrillic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/inter-cyrillic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="fonts.css?v=v93">
-  <link rel="stylesheet" href="styles.css?v=v98">
-  <script src="site.js?v=v106" defer></script>
+  <link rel="stylesheet" href="styles.css?v=v99">
+  <script src="site.js?v=v107" defer></script>
 </head>
 <body id="top">
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -52,7 +53,7 @@
   <header class="site-header">
     <div class="shell header-inner">
       <a class="brand" href="#top" aria-label="Wrightson &amp; Vale, к началу">
-        <img src="assets/wrightson-vale.webp" alt="" width="54" height="54">
+        <img src="assets/wrightson-vale-128.webp" alt="" width="54" height="54">
         <span class="brand-type">
           <span class="brand-name">Wrightson &amp; Vale</span>
           <span class="brand-caption">Мебельное ателье</span>
@@ -111,9 +112,9 @@
         </div>
       </div>
       <figure class="hero-visual hero-visual-portrait" style="--photo: url('assets/cove-hero-chocolate-small.webp')">
-        <img src="assets/cove-hero-chocolate.webp" alt="Лаунж-кресло Cove в шоколадном букле на тонких чёрных опорах"
+        <img src="assets/cove-hero-chocolate.webp" srcset="assets/cove-hero-chocolate-800.webp 800w, assets/cove-hero-chocolate.webp 1344w" sizes="(max-width: 700px) 100vw, 40vw" alt="Лаунж-кресло Cove в шоколадном букле на тонких чёрных опорах"
           width="896" height="1195" fetchpriority="high" decoding="async">
-        <figcaption><a class="hero-figure-link" href="#collection"><span class="figure-index">Новинка</span> Cove <span class="figure-divider"></span> Шоколадное букле</a></figcaption>
+        <figcaption><a class="hero-figure-link" href="#collection"><span class="figure-index">Лаунж</span> Cove <span class="figure-divider"></span> Шоколадное букле</a></figcaption>
       </figure>
     </section>
 
@@ -168,7 +169,7 @@
         <div class="collection-grid">
           <button class="collection-card" type="button" data-chair="tide" aria-haspopup="dialog">
             <span class="card-image">
-              <img src="assets/tide2-slate.webp" alt="Кресло для кофейни Tide ручной работы" width="720" height="900" loading="lazy" decoding="async">
+              <img src="assets/tide2-slate.webp" srcset="assets/tide2-slate-800.webp 800w, assets/tide2-slate.webp 1080w" sizes="(max-width: 700px) 92vw, 50vw" alt="Кресло для кофейни Tide ручной работы" width="720" height="900" loading="lazy" decoding="async">
               <span class="card-index" aria-hidden="true">01</span>
             </span>
             <span class="card-caption">
@@ -182,7 +183,7 @@
           </button>
           <button class="collection-card" type="button" data-chair="pier" aria-haspopup="dialog">
             <span class="card-image">
-              <img src="assets/pier-forest.webp" alt="Барный стул Pier ручной работы" width="720" height="900" loading="lazy" decoding="async">
+              <img src="assets/pier-forest.webp" srcset="assets/pier-forest-800.webp 800w, assets/pier-forest.webp 1080w" sizes="(max-width: 700px) 92vw, 50vw" alt="Барный стул Pier ручной работы" width="720" height="900" loading="lazy" decoding="async">
               <span class="card-index" aria-hidden="true">02</span>
             </span>
             <span class="card-caption">
@@ -196,7 +197,7 @@
           </button>
           <button class="collection-card" type="button" data-chair="ripple" aria-haspopup="dialog">
             <span class="card-image">
-              <img src="assets/ripple-chocolate.webp" alt="Обеденный стул Ripple ручной работы" width="720" height="900" loading="lazy" decoding="async">
+              <img src="assets/ripple-chocolate.webp" srcset="assets/ripple-chocolate-800.webp 800w, assets/ripple-chocolate.webp 1080w" sizes="(max-width: 700px) 92vw, 50vw" alt="Обеденный стул Ripple ручной работы" width="720" height="900" loading="lazy" decoding="async">
               <span class="card-index" aria-hidden="true">03</span>
             </span>
             <span class="card-caption">
@@ -210,7 +211,7 @@
           </button>
           <button class="collection-card" type="button" data-chair="ripplebar" aria-haspopup="dialog">
             <span class="card-image">
-              <img src="assets/ripple-bar-olive.webp" alt="Полубарный стул Ripple Bar ручной работы" width="720" height="900" loading="lazy" decoding="async">
+              <img src="assets/ripple-bar-olive.webp" srcset="assets/ripple-bar-olive-800.webp 800w, assets/ripple-bar-olive.webp 1080w" sizes="(max-width: 700px) 92vw, 50vw" alt="Полубарный стул Ripple Bar ручной работы" width="720" height="900" loading="lazy" decoding="async">
               <span class="card-index" aria-hidden="true">04</span>
             </span>
             <span class="card-caption">
@@ -224,7 +225,7 @@
           </button>
           <button class="collection-card" type="button" data-chair="cove" aria-haspopup="dialog">
             <span class="card-image">
-              <img src="assets/cove-terracotta.webp" alt="Лаунж-кресло Cove ручной работы" width="720" height="900" loading="lazy" decoding="async">
+              <img src="assets/cove-terracotta.webp" srcset="assets/cove-terracotta-800.webp 800w, assets/cove-terracotta.webp 1080w" sizes="(max-width: 700px) 92vw, 50vw" alt="Лаунж-кресло Cove ручной работы" width="720" height="900" loading="lazy" decoding="async">
               <span class="card-index" aria-hidden="true">05</span>
             </span>
             <span class="card-caption">
@@ -310,43 +311,43 @@
               <div class="lounge-gallery line-gallery">
           <figure class="lounge-wide">
             <button class="line-photo" type="button" data-open-chair="tide" aria-haspopup="dialog" aria-label="Открыть модель">
-              <img src="assets/cafe-interior.webp" alt="Кресла Tide и Linea в интерьере кофейни у панорамного окна" width="1376" height="768" loading="lazy" decoding="async">
+              <img src="assets/cafe-interior.webp" srcset="assets/cafe-interior-800.webp 800w, assets/cafe-interior.webp 1376w" sizes="(max-width: 700px) 92vw, 60vw" alt="Кресла Tide и Linea в интерьере кофейни у панорамного окна" width="1376" height="768" loading="lazy" decoding="async">
             </button>
             <figcaption><b>В интерьере</b> — кофейня у панорамного окна.</figcaption>
           </figure>
           <figure class="lounge-wide">
             <button class="line-photo" type="button" data-open-chair="tide" aria-haspopup="dialog" aria-label="Открыть модель">
-              <img src="assets/tide2-trio.webp" alt="Кресла Tide в трёх цветах" width="1376" height="768" loading="lazy" decoding="async">
+              <img src="assets/tide2-trio.webp" srcset="assets/tide2-trio-800.webp 800w, assets/tide2-trio.webp 1376w" sizes="(max-width: 700px) 92vw, 60vw" alt="Кресла Tide в трёх цветах" width="1376" height="768" loading="lazy" decoding="async">
             </button>
             <figcaption><b>Tide</b> — терракотовая кожа, песочное букле, серо-синяя ткань.</figcaption>
           </figure>
           <figure class="lounge-wide">
             <button class="line-photo" type="button" data-open-chair="ripple" aria-haspopup="dialog" aria-label="Открыть стул Ripple">
-              <img src="assets/ripple-trio.webp" alt="Стулья Ripple в трёх цветах: шоколадная кожа, коньячная кожа, оливковая ткань" width="1375" height="768" loading="lazy" decoding="async">
+              <img src="assets/ripple-trio.webp" srcset="assets/ripple-trio-800.webp 800w, assets/ripple-trio.webp 1375w" sizes="(max-width: 700px) 92vw, 60vw" alt="Стулья Ripple в трёх цветах: шоколадная кожа, коньячная кожа, оливковая ткань" width="1375" height="768" loading="lazy" decoding="async">
             </button>
             <figcaption><b>Ripple</b> — обеденный стул для зала. Шоколадная и коньячная кожа, оливковая ткань.</figcaption>
           </figure>
           <figure class="lounge-wide">
             <button class="line-photo" type="button" data-open-chair="ripplebar" aria-haspopup="dialog" aria-label="Открыть стул Ripple Bar">
-              <img src="assets/ripple-bar-trio.webp" alt="Полубарные стулья Ripple Bar в трёх цветах: шоколадная кожа, коньячная кожа, оливковая ткань" width="1375" height="768" loading="lazy" decoding="async">
+              <img src="assets/ripple-bar-trio.webp" srcset="assets/ripple-bar-trio-800.webp 800w, assets/ripple-bar-trio.webp 1375w" sizes="(max-width: 700px) 92vw, 60vw" alt="Полубарные стулья Ripple Bar в трёх цветах: шоколадная кожа, коньячная кожа, оливковая ткань" width="1375" height="768" loading="lazy" decoding="async">
             </button>
             <figcaption><b>Ripple Bar</b> — та же линия для барной стойки, в тех же цветах.</figcaption>
           </figure>
           <figure class="lounge-wide">
             <button class="line-photo" type="button" data-open-chair="pier" aria-haspopup="dialog" aria-label="Открыть модель Pier">
-              <img src="assets/pier-trio.webp" alt="Барные стулья Pier в трёх цветах: кожа цвета эспрессо, коньячная и тёмно-зелёная" width="1376" height="768" loading="lazy" decoding="async">
+              <img src="assets/pier-trio.webp" srcset="assets/pier-trio-800.webp 800w, assets/pier-trio.webp 1376w" sizes="(max-width: 700px) 92vw, 60vw" alt="Барные стулья Pier в трёх цветах: кожа цвета эспрессо, коньячная и тёмно-зелёная" width="1376" height="768" loading="lazy" decoding="async">
             </button>
             <figcaption><b>Pier</b> — барный стул: эспрессо, коньяк и тёмно-зелёная кожа.</figcaption>
           </figure>
           <figure class="lounge-wide">
             <button class="line-photo" type="button" data-open-chair="cove" aria-haspopup="dialog" aria-label="Открыть кресло Cove">
-              <img src="assets/cove-lobby.webp" alt="Три кресла Cove в лаунж-зоне: оливковое, терракотовое и шоколадное" width="1376" height="768" loading="lazy" decoding="async">
+              <img src="assets/cove-lobby.webp" srcset="assets/cove-lobby-800.webp 800w, assets/cove-lobby.webp 1376w" sizes="(max-width: 700px) 92vw, 60vw" alt="Три кресла Cove в лаунж-зоне: оливковое, терракотовое и шоколадное" width="1376" height="768" loading="lazy" decoding="async">
             </button>
             <figcaption><b>Cove</b> — лаунж-кресло для зоны отдыха и ожидания.</figcaption>
           </figure>
           <figure class="lounge-wide">
             <button class="line-photo" type="button" data-open-chair="cove" aria-haspopup="dialog" aria-label="Открыть кресло Cove">
-              <img src="assets/cove-trio.webp" alt="Кресла Cove в трёх цветах букле: терракотовом, шоколадном и оливковом" width="1376" height="768" loading="lazy" decoding="async">
+              <img src="assets/cove-trio.webp" srcset="assets/cove-trio-800.webp 800w, assets/cove-trio.webp 1376w" sizes="(max-width: 700px) 92vw, 60vw" alt="Кресла Cove в трёх цветах букле: терракотовом, шоколадном и оливковом" width="1376" height="768" loading="lazy" decoding="async">
             </button>
             <figcaption><b>Cove</b> — терракотовое, шоколадное и оливковое букле.</figcaption>
           </figure>
@@ -363,7 +364,7 @@
             <p>Для винотек, сигарных магазинов и лаунжей при них. Кожа, оливковая ткань и металл с бронзовым отливом.</p>
           </div>
           <figure class="reserve-visual">
-            <img src="assets/reserve-interior.webp"
+            <img src="assets/reserve-interior.webp" srcset="assets/reserve-interior-800.webp 800w, assets/reserve-interior.webp 1280w" sizes="(max-width: 700px) 92vw, 55vw"
               alt="Стул Cask в бордовой коже в интерьере винного бутика"
               width="1280" height="800" loading="lazy" decoding="async">
             <figcaption><span>Cask</span> Бордовая кожа</figcaption>
@@ -381,7 +382,7 @@
         <div class="collection-grid">
           <button class="collection-card" type="button" data-chair="cask" aria-haspopup="dialog">
             <span class="card-image">
-              <img src="assets/cask-leather.webp" alt="Стул для винного бутика Cask ручной работы" width="720" height="900" loading="lazy" decoding="async">
+              <img src="assets/cask-leather.webp" srcset="assets/cask-leather-800.webp 800w, assets/cask-leather.webp 1080w" sizes="(max-width: 700px) 92vw, 50vw" alt="Стул для винного бутика Cask ручной работы" width="720" height="900" loading="lazy" decoding="async">
               <span class="card-index" aria-hidden="true">01</span>
             </span>
             <span class="card-caption">
@@ -395,7 +396,7 @@
           </button>
           <button class="collection-card" type="button" data-chair="leaf" aria-haspopup="dialog">
             <span class="card-image">
-              <img src="assets/leaf2-olive.webp" alt="Стул для зоны дегустации Leaf ручной работы" width="720" height="900" loading="lazy" decoding="async">
+              <img src="assets/leaf2-olive.webp" srcset="assets/leaf2-olive-800.webp 800w, assets/leaf2-olive.webp 1080w" sizes="(max-width: 700px) 92vw, 50vw" alt="Стул для зоны дегустации Leaf ручной работы" width="720" height="900" loading="lazy" decoding="async">
               <span class="card-index" aria-hidden="true">02</span>
             </span>
             <span class="card-caption">
@@ -409,7 +410,7 @@
           </button>
           <button class="collection-card" type="button" data-chair="decant" aria-haspopup="dialog">
             <span class="card-image">
-              <img src="assets/decant2-tobacco.webp" alt="Барный стул Decant ручной работы" width="720" height="900" loading="lazy" decoding="async">
+              <img src="assets/decant2-tobacco.webp" srcset="assets/decant2-tobacco-800.webp 800w, assets/decant2-tobacco.webp 1080w" sizes="(max-width: 700px) 92vw, 50vw" alt="Барный стул Decant ручной работы" width="720" height="900" loading="lazy" decoding="async">
               <span class="card-index" aria-hidden="true">03</span>
             </span>
             <span class="card-caption">
@@ -467,19 +468,19 @@
               <div class="lounge-gallery line-gallery">
           <figure class="lounge-wide">
             <button class="line-photo" type="button" data-open-chair="cask" aria-haspopup="dialog" aria-label="Открыть модель Cask">
-              <img src="assets/cask-trio.webp" alt="Кресла Cask в трёх цветах кожи: бордовой, коньячной и графитовой" width="1376" height="768" loading="lazy" decoding="async">
+              <img src="assets/cask-trio.webp" srcset="assets/cask-trio-800.webp 800w, assets/cask-trio.webp 1376w" sizes="(max-width: 700px) 92vw, 60vw" alt="Кресла Cask в трёх цветах кожи: бордовой, коньячной и графитовой" width="1376" height="768" loading="lazy" decoding="async">
             </button>
             <figcaption><b>Cask</b> — бордовая, коньячная и графитовая кожа.</figcaption>
           </figure>
           <figure class="lounge-wide">
             <button class="line-photo" type="button" data-open-chair="leaf" aria-haspopup="dialog" aria-label="Открыть модель">
-              <img src="assets/leaf2-trio.webp" alt="Стулья Leaf в трёх цветах" width="1376" height="768" loading="lazy" decoding="async">
+              <img src="assets/leaf2-trio.webp" srcset="assets/leaf2-trio-800.webp 800w, assets/leaf2-trio.webp 1376w" sizes="(max-width: 700px) 92vw, 60vw" alt="Стулья Leaf в трёх цветах" width="1376" height="768" loading="lazy" decoding="async">
             </button>
             <figcaption><b>Leaf</b> — оливковый и винный бархат, песочный лён.</figcaption>
           </figure>
           <figure class="lounge-wide">
             <button class="line-photo" type="button" data-open-chair="decant" aria-haspopup="dialog" aria-label="Открыть модель">
-              <img src="assets/decant2-trio.webp" alt="Барные стулья Decant в трёх цветах" width="1376" height="768" loading="lazy" decoding="async">
+              <img src="assets/decant2-trio.webp" srcset="assets/decant2-trio-800.webp 800w, assets/decant2-trio.webp 1376w" sizes="(max-width: 700px) 92vw, 60vw" alt="Барные стулья Decant в трёх цветах" width="1376" height="768" loading="lazy" decoding="async">
             </button>
             <figcaption><b>Decant</b> — табачная, бордовая и тёмно-зелёная кожа.</figcaption>
           </figure>
@@ -505,7 +506,7 @@
         <div class="collection-grid">
           <button class="collection-card" type="button" data-chair="axis" aria-haspopup="dialog">
             <span class="card-image">
-              <img src="assets/axis2-graphite.webp" alt="Рабочее кресло Axis ручной работы" width="720" height="900" loading="lazy" decoding="async">
+              <img src="assets/axis2-graphite.webp" srcset="assets/axis2-graphite-800.webp 800w, assets/axis2-graphite.webp 1080w" sizes="(max-width: 700px) 92vw, 50vw" alt="Рабочее кресло Axis ручной работы" width="720" height="900" loading="lazy" decoding="async">
               <span class="card-index" aria-hidden="true">01</span>
             </span>
             <span class="card-caption">
@@ -519,7 +520,7 @@
           </button>
           <button class="collection-card" type="button" data-chair="linea" aria-haspopup="dialog">
             <span class="card-image">
-              <img src="assets/linea2-black.webp" alt="Кресло Linea ручной работы" width="720" height="900" loading="lazy" decoding="async">
+              <img src="assets/linea2-black.webp" srcset="assets/linea2-black-800.webp 800w, assets/linea2-black.webp 1080w" sizes="(max-width: 700px) 92vw, 50vw" alt="Кресло Linea ручной работы" width="720" height="900" loading="lazy" decoding="async">
               <span class="card-index" aria-hidden="true">02</span>
             </span>
             <span class="card-caption">
@@ -533,7 +534,7 @@
           </button>
           <button class="collection-card" type="button" data-chair="forum" aria-haspopup="dialog">
             <span class="card-image">
-              <img src="assets/forum-sand.webp" alt="Стул для приёмной Forum ручной работы" width="720" height="900" loading="lazy" decoding="async">
+              <img src="assets/forum-sand.webp" srcset="assets/forum-sand-800.webp 800w, assets/forum-sand.webp 1080w" sizes="(max-width: 700px) 92vw, 50vw" alt="Стул для приёмной Forum ручной работы" width="720" height="900" loading="lazy" decoding="async">
               <span class="card-index" aria-hidden="true">03</span>
             </span>
             <span class="card-caption">
@@ -591,25 +592,25 @@
               <div class="lounge-gallery line-gallery">
           <figure class="lounge-wide">
             <button class="line-photo" type="button" data-open-chair="linea" aria-haspopup="dialog" aria-label="Открыть модель">
-              <img src="assets/linea2-trio.webp" alt="Кресла Linea в трёх цветах" width="1376" height="768" loading="lazy" decoding="async">
+              <img src="assets/linea2-trio.webp" srcset="assets/linea2-trio-800.webp 800w, assets/linea2-trio.webp 1376w" sizes="(max-width: 700px) 92vw, 60vw" alt="Кресла Linea в трёх цветах" width="1376" height="768" loading="lazy" decoding="async">
             </button>
             <figcaption><b>Linea</b> — чёрная и коньячная кожа, графитовая ткань.</figcaption>
           </figure>
           <figure class="lounge-wide">
             <button class="line-photo" type="button" data-open-chair="axis" aria-haspopup="dialog" aria-label="Открыть модель">
-              <img src="assets/axis2-trio.webp" alt="Рабочие кресла Axis в трёх цветах" width="1376" height="774" loading="lazy" decoding="async">
+              <img src="assets/axis2-trio.webp" srcset="assets/axis2-trio-800.webp 800w, assets/axis2-trio.webp 1376w" sizes="(max-width: 700px) 92vw, 60vw" alt="Рабочие кресла Axis в трёх цветах" width="1376" height="774" loading="lazy" decoding="async">
             </button>
             <figcaption><b>Axis</b> — графитовая и коньячная кожа, оливковая ткань.</figcaption>
           </figure>
           <figure class="lounge-wide">
             <button class="line-photo" type="button" data-open-chair="forum" aria-haspopup="dialog" aria-label="Открыть модель Forum">
-              <img src="assets/forum-trio.webp" alt="Кресла Forum в трёх цветах ткани: песочной, графитовой и терракотовой" width="1376" height="768" loading="lazy" decoding="async">
+              <img src="assets/forum-trio.webp" srcset="assets/forum-trio-800.webp 800w, assets/forum-trio.webp 1376w" sizes="(max-width: 700px) 92vw, 60vw" alt="Кресла Forum в трёх цветах ткани: песочной, графитовой и терракотовой" width="1376" height="768" loading="lazy" decoding="async">
             </button>
             <figcaption><b>Forum</b> — для приёмных: песочная, графитовая и терракотовая ткань.</figcaption>
           </figure>
           <figure class="lounge-wide">
             <button class="line-photo" type="button" data-open-chair="linea" aria-haspopup="dialog" aria-label="Открыть модель">
-              <img src="assets/linea2-office.webp" alt="Кресла Linea в переговорной премиум-офиса" width="1376" height="768" loading="lazy" decoding="async">
+              <img src="assets/linea2-office.webp" srcset="assets/linea2-office-800.webp 800w, assets/linea2-office.webp 1376w" sizes="(max-width: 700px) 92vw, 60vw" alt="Кресла Linea в переговорной премиум-офиса" width="1376" height="768" loading="lazy" decoding="async">
             </button>
             <figcaption><b>В интерьере</b> — переговорная со столом из массива ореха.</figcaption>
           </figure>
@@ -635,7 +636,7 @@
         <div class="collection-grid">
           <button class="collection-card" type="button" data-chair="haven" aria-haspopup="dialog">
             <span class="card-image">
-              <img src="assets/haven-milk.webp" alt="Обеденный стул Haven ручной работы" width="720" height="900" loading="lazy" decoding="async">
+              <img src="assets/haven-milk.webp" srcset="assets/haven-milk-800.webp 800w, assets/haven-milk.webp 1080w" sizes="(max-width: 700px) 92vw, 50vw" alt="Обеденный стул Haven ручной работы" width="720" height="900" loading="lazy" decoding="async">
               <span class="card-index" aria-hidden="true">01</span>
             </span>
             <span class="card-caption">
@@ -649,7 +650,7 @@
           </button>
           <button class="collection-card" type="button" data-chair="nook" aria-haspopup="dialog">
             <span class="card-image">
-              <img src="assets/nook-navy.webp" alt="Кресло Nook ручной работы" width="720" height="900" loading="lazy" decoding="async">
+              <img src="assets/nook-navy.webp" srcset="assets/nook-navy-800.webp 800w, assets/nook-navy.webp 1080w" sizes="(max-width: 700px) 92vw, 50vw" alt="Кресло Nook ручной работы" width="720" height="900" loading="lazy" decoding="async">
               <span class="card-index" aria-hidden="true">02</span>
             </span>
             <span class="card-caption">
@@ -663,7 +664,7 @@
           </button>
           <button class="collection-card" type="button" data-chair="dune" aria-haspopup="dialog">
             <span class="card-image">
-              <img src="assets/dune2-cognac.webp" alt="Барный стул Dune ручной работы" width="720" height="900" loading="lazy" decoding="async">
+              <img src="assets/dune2-cognac.webp" srcset="assets/dune2-cognac-800.webp 800w, assets/dune2-cognac.webp 1080w" sizes="(max-width: 700px) 92vw, 50vw" alt="Барный стул Dune ручной работы" width="720" height="900" loading="lazy" decoding="async">
               <span class="card-index" aria-hidden="true">03</span>
             </span>
             <span class="card-caption">
@@ -721,19 +722,19 @@
               <div class="lounge-gallery line-gallery">
           <figure class="lounge-wide">
             <button class="line-photo" type="button" data-open-chair="haven" aria-haspopup="dialog" aria-label="Открыть модель Haven">
-              <img src="assets/haven-trio.webp" alt="Стулья Haven в трёх цветах ткани: молочной, шалфейной и терракотовой" width="1376" height="768" loading="lazy" decoding="async">
+              <img src="assets/haven-trio.webp" srcset="assets/haven-trio-800.webp 800w, assets/haven-trio.webp 1376w" sizes="(max-width: 700px) 92vw, 60vw" alt="Стулья Haven в трёх цветах ткани: молочной, шалфейной и терракотовой" width="1376" height="768" loading="lazy" decoding="async">
             </button>
             <figcaption><b>Haven</b> — молочная, шалфейная и терракотовая ткань.</figcaption>
           </figure>
           <figure class="lounge-wide">
             <button class="line-photo" type="button" data-open-chair="nook" aria-haspopup="dialog" aria-label="Открыть модель Nook">
-              <img src="assets/nook-trio.webp" alt="Кресла Nook в трёх цветах: молочном, оливковом и тёмно-синем" width="1376" height="768" loading="lazy" decoding="async">
+              <img src="assets/nook-trio.webp" srcset="assets/nook-trio-800.webp 800w, assets/nook-trio.webp 1376w" sizes="(max-width: 700px) 92vw, 60vw" alt="Кресла Nook в трёх цветах: молочном, оливковом и тёмно-синем" width="1376" height="768" loading="lazy" decoding="async">
             </button>
             <figcaption><b>Nook</b> — кресло для отдыха: молочное, оливковое и тёмно-синее.</figcaption>
           </figure>
           <figure class="lounge-wide">
             <button class="line-photo" type="button" data-open-chair="dune" aria-haspopup="dialog" aria-label="Открыть модель">
-              <img src="assets/dune2-trio.webp" alt="Полубарные стулья Dune в трёх цветах" width="1376" height="768" loading="lazy" decoding="async">
+              <img src="assets/dune2-trio.webp" srcset="assets/dune2-trio-800.webp 800w, assets/dune2-trio.webp 1376w" sizes="(max-width: 700px) 92vw, 60vw" alt="Полубарные стулья Dune в трёх цветах" width="1376" height="768" loading="lazy" decoding="async">
             </button>
             <figcaption><b>Dune</b> — коньячная кожа, кремовое букле, чёрная кожа.</figcaption>
           </figure>
@@ -752,7 +753,7 @@
         <div class="objects-grid">
           <figure class="object-item is-large">
             <button class="line-photo" type="button" data-open-chair="tide" aria-haspopup="dialog" aria-label="Открыть модель Tide">
-              <img src="assets/int-tide.webp" alt="Кофейня у окна · Tide" loading="lazy" decoding="async">
+              <img src="assets/int-tide.webp" srcset="assets/int-tide-800.webp 800w, assets/int-tide.webp 1392w" sizes="(max-width: 700px) 92vw, 60vw" alt="Кофейня у окна · Tide" loading="lazy" decoding="async">
             </button>
             <figcaption>Кофейня у окна · Tide</figcaption>
           </figure>
@@ -806,19 +807,19 @@
           </figure>
           <figure class="object-item is-land">
             <button class="line-photo" type="button" data-open-chair="pier" aria-haspopup="dialog" aria-label="Открыть модель Pier">
-              <img src="assets/int-pier.webp" alt="Кофейный бар · Pier" loading="lazy" decoding="async">
+              <img src="assets/int-pier.webp" srcset="assets/int-pier-800.webp 800w, assets/int-pier.webp 1376w" sizes="(max-width: 700px) 92vw, 60vw" alt="Кофейный бар · Pier" loading="lazy" decoding="async">
             </button>
             <figcaption>Кофейный бар · Pier</figcaption>
           </figure>
           <figure class="object-item is-land">
             <button class="line-photo" type="button" data-open-chair="cask" aria-haspopup="dialog" aria-label="Открыть модель Cask">
-              <img src="assets/int-cask.webp" alt="Винный погреб · Cask" loading="lazy" decoding="async">
+              <img src="assets/int-cask.webp" srcset="assets/int-cask-800.webp 800w, assets/int-cask.webp 1376w" sizes="(max-width: 700px) 92vw, 60vw" alt="Винный погреб · Cask" loading="lazy" decoding="async">
             </button>
             <figcaption>Винный погреб · Cask</figcaption>
           </figure>
           <figure class="object-item is-land">
             <button class="line-photo" type="button" data-open-chair="forum" aria-haspopup="dialog" aria-label="Открыть модель Forum">
-              <img src="assets/int-forum.webp" alt="Приёмная · Forum" loading="lazy" decoding="async">
+              <img src="assets/int-forum.webp" srcset="assets/int-forum-800.webp 800w, assets/int-forum.webp 1376w" sizes="(max-width: 700px) 92vw, 60vw" alt="Приёмная · Forum" loading="lazy" decoding="async">
             </button>
             <figcaption>Приёмная · Forum</figcaption>
           </figure>
@@ -915,7 +916,7 @@
     <section class="materials" id="materials" aria-labelledby="materials-title">
       <div class="shell materials-inner">
         <figure class="material-visual">
-          <img id="material-image" src="assets/tide2-terracotta.webp"
+          <img id="material-image" src="assets/tide2-terracotta.webp" srcset="assets/tide2-terracotta-800.webp 800w, assets/tide2-terracotta.webp 1080w" sizes="(max-width: 700px) 92vw, 50vw"
             alt="Кресло Tide ручной работы в терракотовой коже"
             width="720" height="900" loading="lazy" decoding="async">
           <figcaption><span id="material-model-name">Tide</span><span id="material-caption" role="status">Терракотовая кожа</span></figcaption>
@@ -1019,7 +1020,7 @@
         <p class="form-intro">Заполните бриф и отправьте заявку. Мы свяжемся с вами, уточним детали и пришлём расчёт.</p>
 
         <figure class="brief-preview" id="brief-preview" hidden>
-          <img id="brief-preview-image" src="assets/tide2-terracotta.webp" alt="" width="720" height="900" loading="lazy" decoding="async">
+          <img id="brief-preview-image" src="assets/tide2-terracotta.webp" srcset="assets/tide2-terracotta-800.webp 800w, assets/tide2-terracotta.webp 1080w" sizes="(max-width: 700px) 92vw, 50vw" alt="" width="720" height="900" loading="lazy" decoding="async">
           <figcaption id="brief-preview-caption"></figcaption>
         </figure>
 
@@ -1140,10 +1141,10 @@
           </div>
         </div>
         <div class="details-grid">
-          <figure class="detail-item"><img src="assets/det-stitch.webp" alt="Крупный план: прострочка кожаной спинки кресла Tide" width="1200" height="896" loading="lazy" decoding="async"><figcaption><b>Прострочка</b>Ровный шов по натуральной коже — каждый канал выведен вручную.</figcaption></figure>
-          <figure class="detail-item"><img src="assets/det-brass.webp" alt="Крупный план: ножка кресла Cask с латунным наконечником" width="1200" height="896" loading="lazy" decoding="async"><figcaption><b>Латунь</b>Наконечники ножек из латуни: не царапают пол и благородно темнеют со временем.</figcaption></figure>
-          <figure class="detail-item"><img src="assets/det-walnut.webp" alt="Крупный план: накладка подлокотника из массива ореха" width="1200" height="896" loading="lazy" decoding="async"><figcaption><b>Массив ореха</b>Накладки подлокотников из цельного дерева под маслом — тёплые на ощупь.</figcaption></figure>
-          <figure class="detail-item"><img src="assets/det-boucle.webp" alt="Крупный план: обивка букле кресла Cove" width="1200" height="896" loading="lazy" decoding="async"><figcaption><b>Букле</b>Плотная фактурная ткань, которая держит форму годами.</figcaption></figure>
+          <figure class="detail-item"><img src="assets/det-stitch.webp" srcset="assets/det-stitch-800.webp 800w, assets/det-stitch.webp 1200w" sizes="(max-width: 700px) 45vw, 22vw" alt="Крупный план: прострочка кожаной спинки кресла Tide" width="1200" height="896" loading="lazy" decoding="async"><figcaption><b>Прострочка</b>Ровный шов по натуральной коже — каждый канал выведен вручную.</figcaption></figure>
+          <figure class="detail-item"><img src="assets/det-brass.webp" srcset="assets/det-brass-800.webp 800w, assets/det-brass.webp 1200w" sizes="(max-width: 700px) 45vw, 22vw" alt="Крупный план: ножка кресла Cask с латунным наконечником" width="1200" height="896" loading="lazy" decoding="async"><figcaption><b>Латунь</b>Наконечники ножек из латуни: не царапают пол и благородно темнеют со временем.</figcaption></figure>
+          <figure class="detail-item"><img src="assets/det-walnut.webp" srcset="assets/det-walnut-800.webp 800w, assets/det-walnut.webp 1200w" sizes="(max-width: 700px) 45vw, 22vw" alt="Крупный план: накладка подлокотника из массива ореха" width="1200" height="896" loading="lazy" decoding="async"><figcaption><b>Массив ореха</b>Накладки подлокотников из цельного дерева под маслом — тёплые на ощупь.</figcaption></figure>
+          <figure class="detail-item"><img src="assets/det-boucle.webp" srcset="assets/det-boucle-800.webp 800w, assets/det-boucle.webp 1200w" sizes="(max-width: 700px) 45vw, 22vw" alt="Крупный план: обивка букле кресла Cove" width="1200" height="896" loading="lazy" decoding="async"><figcaption><b>Букле</b>Плотная фактурная ткань, которая держит форму годами.</figcaption></figure>
         </div>
         <p class="objects-note">Визуализации деталей наших моделей.</p>
       </div>
@@ -1223,7 +1224,7 @@
     <div class="shell">
       <div class="footer-main">
         <a class="brand footer-brand" href="#top" aria-label="Wrightson &amp; Vale, к началу">
-          <img src="assets/wrightson-vale.webp" alt="" width="64" height="64" loading="lazy">
+          <img src="assets/wrightson-vale-128.webp" alt="" width="64" height="64" loading="lazy">
           <span class="brand-type">
             <span class="brand-name">Wrightson &amp; Vale</span>
             <span class="brand-caption">Мебельное ателье</span>
@@ -1326,7 +1327,7 @@
 
   <dialog class="piece-dialog" id="piece-dialog" aria-labelledby="piece-title">
     <div class="piece-layout">
-      <div class="piece-photo" style="--photo: url('assets/tide2-terracotta.webp')"><img id="piece-image" src="assets/tide2-terracotta.webp" alt="" width="720" height="900" loading="lazy"></div>
+      <div class="piece-photo" style="--photo: url('assets/tide2-terracotta.webp')"><img id="piece-image" src="assets/tide2-terracotta.webp" srcset="assets/tide2-terracotta-800.webp 800w, assets/tide2-terracotta.webp 1080w" sizes="(max-width: 700px) 92vw, 50vw" alt="" width="720" height="900" loading="lazy"></div>
       <div class="piece-content">
         <button class="dialog-close" type="button" aria-label="Закрыть карточку" autofocus>
           <svg class="icon" aria-hidden="true"><use href="#close"/></svg>

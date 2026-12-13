@@ -1,6 +1,6 @@
 // Wrightson & Vale — сервис-воркер веб-приложения.
 // Сначала сеть (сайт всегда свежий), при отсутствии связи — сохранённая копия.
-const CACHE = "wv-v1";
+const CACHE = "wv-v2";
 const CORE = ["/", "/index.html", "/styles.css", "/fonts.css", "/site.js", "/assets/icon-192.png"];
 
 self.addEventListener("install", (e) => {
