@@ -2144,3 +2144,43 @@ if (quizBody) {
     warm(() => goToHash(hash, true));
   }, true);
 })();
+
+
+// Плавное появление блоков при прокрутке (как на apple.com).
+// Не трогает то, что уже на экране при загрузке, и выключено при «Уменьшить движение».
+(() => {
+  if (!("IntersectionObserver" in window) || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const groups = [
+    ".section-heading", ".pick-head", ".material-heading", ".project-intro", ".faq h2", ".process h2"
+  ];
+  const items = [];
+  groups.forEach((sel) => {
+    document.querySelectorAll(sel).forEach((el) => {
+      if (el.closest(".hero, .site-header, dialog") || items.includes(el)) return;
+      const siblings = el.parentElement ? [...el.parentElement.children] : [];
+      el.style.setProperty("--reveal-i", String(Math.min(siblings.indexOf(el) % 4, 3)));
+      items.push(el);
+    });
+  });
+  const viewH = window.innerHeight;
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add("is-in");
+      io.unobserve(entry.target);
+    });
+  }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+  items.forEach((el) => {
+    const top = el.getBoundingClientRect().top;
+    if (top < viewH) return; // уже на экране или выше — показываем как есть
+    el.classList.add("reveal");
+    io.observe(el);
+  });
+  // Переход по ссылке на раздел — сразу показываем всё вокруг цели, без «пустого» экрана
+  window.addEventListener("hashchange", () => {
+    document.querySelectorAll(".reveal:not(.is-in)").forEach((el) => {
+      const r = el.getBoundingClientRect();
+      if (r.top < viewH * 1.5 && r.bottom > -viewH) el.classList.add("is-in");
+    });
+  });
+})();

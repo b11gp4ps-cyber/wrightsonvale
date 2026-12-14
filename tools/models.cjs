@@ -186,6 +186,15 @@ ${trios[key] || interior ? `    <section class="mp-more">
       </div>
     </section>
   </main>
+  <div class="mp-bar" id="mp-bar" aria-hidden="true" inert>
+    <div class="mp-bar-inner">
+      <div class="mp-bar-text">
+        <b>${chair.name}</b>
+        <span><span id="mp-bar-variant">${esc(chair.variants[0].name)}</span> · от ${fmt(Math.min(...kinds.map((k) => priceFor(chair.name, k))))}</span>
+      </div>
+      <a class="button button-primary mp-bar-cta" id="mp-bar-order" href="../index.html?model=${enc}&amp;variant=${encodeURIComponent(chair.variants[0].name)}#project">Заявка</a>
+    </div>
+  </div>
   <footer class="mp-footer">
     <div class="shell mp-footer-inner">
       <span>© 2026 Wrightson &amp; Vale · авторская мебель ручной работы</span>
@@ -199,12 +208,30 @@ ${trios[key] || interior ? `    <section class="mp-more">
       var selected = document.getElementById("mp-selected");
       var order = document.getElementById("mp-order");
       var base = order.getAttribute("href").split("&")[0];
+      var bar = document.getElementById("mp-bar");
+      var barOrder = document.getElementById("mp-bar-order");
+      var barVariant = document.getElementById("mp-bar-variant");
+      // Панель с ценой появляется, когда основная кнопка заявки ушла вверх за экран
+      if ("IntersectionObserver" in window) {
+        var footer = document.querySelector(".mp-footer");
+        var orderAbove = false, footerSeen = false;
+        var sync = function () {
+          var show = orderAbove && !footerSeen;
+          bar.classList.toggle("is-shown", show);
+          bar.setAttribute("aria-hidden", String(!show));
+          if (show) bar.removeAttribute("inert"); else bar.setAttribute("inert", "");
+        };
+        new IntersectionObserver(function (e) { orderAbove = !e[0].isIntersecting && e[0].boundingClientRect.top < 0; sync(); }).observe(order);
+        new IntersectionObserver(function (e) { footerSeen = e[0].isIntersecting; sync(); }).observe(footer);
+      }
       document.querySelectorAll(".mp-thumb").forEach(function (button) {
         button.addEventListener("click", function () {
           photo.src = button.dataset.photo;
           photo.alt = button.dataset.alt;
           selected.textContent = button.dataset.name;
           order.setAttribute("href", base + "&variant=" + button.dataset.variant + "#project");
+          barOrder.setAttribute("href", base + "&variant=" + button.dataset.variant + "#project");
+          barVariant.textContent = button.dataset.name;
           document.querySelectorAll(".mp-thumb").forEach(function (b) { b.setAttribute("aria-pressed", String(b === button)); });
         });
       });

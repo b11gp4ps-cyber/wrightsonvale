@@ -1486,8 +1486,9 @@ h2 {
 .eyebrow { font-size: 12px; font-weight: 600; letter-spacing: .02em; text-transform: none; }
 .brand-caption { letter-spacing: .12em; }
 
-/* 3. Курсив только в главном заголовке */
-h2 em, .materials h2 em, .reserve-copy h2 em, .project-band .project-intro h2 em { font-style: normal; color: inherit; }
+/* 3. Одно слово курсивом — акцент в каждом крупном заголовке */
+h2 em { font-style: italic; font-weight: 400; color: var(--bronze); letter-spacing: -.005em; }
+.materials h2 em, .reserve-copy h2 em, .project-band .project-intro h2 em { font-style: italic; color: #e2c19e; }
 .reserve-copy h2 em { display: inline; }
 
 /* 8. Где стоят наши стулья */
@@ -1845,3 +1846,42 @@ h2 em, .materials h2 em, .reserve-copy h2 em, .project-band .project-intro h2 em
 @media (max-width: 1000px) and (orientation: landscape) {
   .shell { width: min(calc(100% - 2 * var(--gutter) - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px)), 1460px); }
 }
+
+/* ——— Плавное появление при прокрутке ———
+   Класс .reveal ставит только скрипт, поэтому без JS всё видно сразу.
+   Анимируются только прозрачность и сдвиг — это не нагружает прокрутку. */
+@media (prefers-reduced-motion: no-preference) {
+  .reveal {
+    opacity: 0;
+    transform: translate3d(0, 28px, 0);
+    transition: opacity 900ms cubic-bezier(.2, .7, .2, 1), transform 900ms cubic-bezier(.2, .7, .2, 1);
+    transition-delay: calc(var(--reveal-i, 0) * 70ms);
+  }
+  .reveal.is-in { opacity: 1; transform: none; }
+}
+
+/* ——— Страница модели: плавающая панель с ценой и заявкой ——— */
+.mp-bar {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
+  padding: 0 max(12px, env(safe-area-inset-left, 0px)) calc(12px + env(safe-area-inset-bottom, 0px));
+  pointer-events: none;
+  transform: translate3d(0, 120%, 0); opacity: 0;
+  transition: transform 520ms cubic-bezier(.2, .8, .2, 1), opacity 320ms ease;
+}
+.mp-bar.is-shown { transform: none; opacity: 1; }
+.mp-bar-inner {
+  pointer-events: auto;
+  width: min(680px, 100%); margin-inline: auto;
+  display: flex; align-items: center; justify-content: space-between; gap: 14px;
+  padding: 10px 10px 10px 20px;
+  border-radius: 999px;
+  background: rgb(245 240 230 / .78);
+  -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px);
+  box-shadow: 0 10px 34px rgb(30 27 20 / .16), inset 0 0 0 .5px rgb(41 39 31 / .16);
+}
+.mp-bar-text { display: grid; gap: 1px; min-width: 0; }
+.mp-bar-text b { font-family: var(--serif); font-size: 17px; font-weight: 400; color: var(--ink); }
+.mp-bar-text > span { overflow: hidden; color: var(--muted, #6f6455); font-size: 13px; white-space: nowrap; text-overflow: ellipsis; }
+.mp-bar-cta { min-height: 44px; padding: 10px 22px; border-radius: 999px; flex-shrink: 0; }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .mp-bar-inner { background: rgb(245 240 230 / .97); } }
+@media (prefers-reduced-motion: reduce) { .mp-bar { transition: opacity 200ms ease; transform: none; } }
