@@ -103,7 +103,6 @@ for (const [key, chair] of Object.entries(chairs)) {
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#f5f0e6">
   <title>${esc(chair.name + " — " + typeLabel.toLowerCase() + " | Wrightson & Vale")}</title>
   <meta name="apple-mobile-web-app-title" content="W&amp;V">
   <meta name="description" content="${esc(desc)}">
